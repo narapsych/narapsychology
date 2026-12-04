@@ -1,10 +1,9 @@
 (function () {
-  var img = document.querySelector(".art__photo");
-  if (img) {
+  Array.prototype.forEach.call(document.querySelectorAll(".art__photo"), function (img) {
     var art = img.parentNode;
     var show = function () { art.classList.add("has-photo"); art.removeAttribute("aria-hidden"); img.hidden = false; };
     if (img.complete && img.naturalWidth) show(); else img.addEventListener("load", show);
-  }
+  });
 })();
 (function () {
   var menu = document.getElementById("menu");
