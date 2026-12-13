@@ -1,8 +1,10 @@
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll(".art__photo"), function (img) {
     var art = img.parentNode;
-    var show = function () { art.classList.add("has-photo"); art.removeAttribute("aria-hidden"); img.hidden = false; };
-    if (img.complete && img.naturalWidth) show(); else img.addEventListener("load", show);
+    var done = false;
+    var reveal = function () { if (done) return; done = true; art.classList.remove("art--wait"); };
+    var show = function () { art.classList.add("has-photo"); art.removeAttribute("aria-hidden"); img.hidden = false; reveal(); };
+    if (img.complete && img.naturalWidth) show(); else { img.addEventListener("load", show); img.addEventListener("error", reveal); setTimeout(reveal, 2000); }
   });
 })();
 (function () {
